@@ -32,7 +32,6 @@ class CalendarWidget : GlanceAppWidget() {
             Column(
                 modifier = GlanceModifier
                     .fillMaxSize()
-                    .background(GlanceColor(0xFF244D43))
                     .clickable(actionStartActivity(Intent(context, MainActivity::class.java)))
                     .padding(16.dp),
                 verticalAlignment = Alignment.Vertical.CenterVertically,
