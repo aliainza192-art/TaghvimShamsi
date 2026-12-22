@@ -31,6 +31,10 @@ private val Accent = Color(0xFF3D806D)
 private val Muted = Color(0xFF7D8796)
 private val Page = Color(0xFFF5F7F6)
 
+private val Vazirmatn = FontFamily(
+    Font(R.font.vazirmatn_regular, FontWeight.Normal),
+    Font(R.font.vazirmatn_bold, FontWeight.Bold)
+)
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,7 +50,11 @@ private fun CalendarScreen() {
     var selectedDay by remember { mutableIntStateOf(today.day) }
 
     MaterialTheme(colorScheme = lightColorScheme(primary = Accent, background = Page)) {
-        CompositionLocalProvider {
+        CompositionLocalProvider(
+    LocalTextStyle provides LocalTextStyle.current.copy(
+        fontFamily = Vazirmatn
+    )
+)
             Column(
                 modifier = Modifier.fillMaxSize().background(Page).padding(horizontal = 20.dp, vertical = 18.dp),
                 horizontalAlignment = Alignment.End
