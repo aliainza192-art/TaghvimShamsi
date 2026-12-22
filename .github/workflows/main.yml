@@ -15,6 +15,5 @@ jobs:
           java-version: '17'
 
       - uses: mobile-dev/android-build-action@v1
-
         with:
-        module: gradle
+          module: gradle
