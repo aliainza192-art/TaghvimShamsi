@@ -14,7 +14,7 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - uses: gradle/actions/setup-gradle@v3
+      - uses: mobile-dev/android-build-action@v1
 
-      - name: Build with Gradle
-        run: gradlew assembleDebug
+        with:
+        module: gradle
