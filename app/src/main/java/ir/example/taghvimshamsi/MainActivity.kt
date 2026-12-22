@@ -26,6 +26,10 @@ import androidx.compose.ui.unit.sp
 import java.time.LocalDate
 import java.util.Locale
 
+private val Vazirmatn = FontFamily(
+    Font(R.font.vazirmatn_regular, FontWeight.Normal),
+    Font(R.font.vazirmatn_bold, FontWeight.Bold)
+)
 private val Ink = Color(0xFF202638)
 private val Accent = Color(0xFF3D806D)
 private val Muted = Color(0xFF7D8796)
@@ -50,11 +54,11 @@ private fun CalendarScreen() {
     var selectedDay by remember { mutableIntStateOf(today.day) }
 
     MaterialTheme(colorScheme = lightColorScheme(primary = Accent, background = Page)) {
-        CompositionLocalProvider(
+ CompositionLocalProvider(
     LocalTextStyle provides LocalTextStyle.current.copy(
         fontFamily = Vazirmatn
     )
-)
+) {
             Column(
                 modifier = Modifier.fillMaxSize().background(Page).padding(horizontal = 20.dp, vertical = 18.dp),
                 horizontalAlignment = Alignment.End
