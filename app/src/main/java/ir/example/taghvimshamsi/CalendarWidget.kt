@@ -1,5 +1,6 @@
 package ir.example.taghvimshamsi
 
+import android.content.Intent
 import android.content.Context
 import androidx.compose.ui.graphics.Color as GlanceColor
 import androidx.compose.ui.unit.dp
@@ -32,7 +33,7 @@ class CalendarWidget : GlanceAppWidget() {
                 modifier = GlanceModifier
                     .fillMaxSize()
                     .background(GlanceColor(0xFF244D43))
-                    .clickable(actionStartActivity<MainActivity>())
+                    .clickable(actionStartActivity(Intent(context, MainActivity::class.java)))
                     .padding(16.dp),
                 verticalAlignment = Alignment.Vertical.CenterVertically,
                 horizontalAlignment = Alignment.Horizontal.End
