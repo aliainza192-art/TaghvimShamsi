@@ -7,9 +7,7 @@ data class JalaliDate(val year: Int, val month: Int, val day: Int) {
         private val breaks = intArrayOf(-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178)
         private fun div(a: Int, b: Int) = a / b
         private fun mod(a: Int, b: Int) = a - a / b * b
-
         private data class JalCal(val leap: Int, val gy: Int, val march: Int)
-
         private fun jalCal(jy: Int): JalCal {
             require(jy >= breaks.first() && jy < breaks.last()) { "سال خارج از محدوده پشتیبانی است" }
             val gy = jy + 621
@@ -33,14 +31,12 @@ data class JalaliDate(val year: Int, val month: Int, val day: Int) {
             if (leap == -1) leap = 4
             return JalCal(leap, gy, march)
         }
-
         private fun g2d(gy: Int, gm: Int, gd: Int): Int {
             var d = div((gy + div(gm - 8, 6) + 100100) * 1461, 4) +
                 div(153 * mod(gm + 9, 12) + 2, 5) + gd - 34840408
             d = d - div(div(gy + 100100 + div(gm - 8, 6), 100) * 3, 4) + 752
             return d
         }
-
         private data class Gregorian(val year: Int, val month: Int, val day: Int)
         private fun d2g(jdn: Int): Gregorian {
             var j = 4 * jdn + 139361631
@@ -51,12 +47,10 @@ data class JalaliDate(val year: Int, val month: Int, val day: Int) {
             val gy = div(j, 1461) - 100100 + div(8 - gm, 6)
             return Gregorian(gy, gm, gd)
         }
-
         private fun j2d(jy: Int, jm: Int, jd: Int): Int {
             val r = jalCal(jy)
             return g2d(r.gy, 3, r.march) + (jm - 1) * 31 - div(jm, 7) * (jm - 7) + jd - 1
         }
-
         private fun d2j(jdn: Int): JalaliDate {
             val gy = d2g(jdn).year
             var jy = gy - 621
@@ -73,27 +67,27 @@ data class JalaliDate(val year: Int, val month: Int, val day: Int) {
             }
             return JalaliDate(jy, 7 + div(k, 30), mod(k, 30) + 1)
         }
-
         fun fromGregorian(date: LocalDate): JalaliDate =
             d2j(g2d(date.year, date.monthValue, date.dayOfMonth))
-
         fun monthLength(year: Int, month: Int): Int = when (month) {
             in 1..6 -> 31
             in 7..11 -> 30
             12 -> if (jalCal(year).leap == 0) 30 else 29
             else -> 0
         }
-
         fun toGregorian(year: Int, month: Int, day: Int): LocalDate {
             val g = d2g(j2d(year, month, day))
             return LocalDate.of(g.year, g.month, g.day)
         }
     }
-
     fun formatted(): String = "${day.faDigits()} ${monthName(month)} ${year.faDigits()}"
 }
 
 fun Int.faDigits(): String = toString().map { c ->
+    if (c in '0'..'9') ('۰'.code + c.code - '0'.code).toChar() else c
+}.joinToString("")
+
+fun String.faDigits(): String = map { c ->
     if (c in '0'..'9') ('۰'.code + c.code - '0'.code).toChar() else c
 }.joinToString("")
 
