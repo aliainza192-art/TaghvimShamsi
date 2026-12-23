@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:layoutDirection="rtl"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp"
+    android:paddingTop="9dp"
+    android:paddingBottom="9dp"
+    android:background="@drawable/widget_background">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center_vertical"
+        android:layoutDirection="rtl">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layoutDirection="rtl">
+
+            <ImageView
+                android:layout_width="21dp"
+                android:layout_height="21dp"
+                android:src="@drawable/ic_calendar_glass"
+                android:contentDescription="@string/app_name" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:text="تقویم شمسی"
+                android:textColor="#D8FFF5"
+                android:textSize="11sp"
+                android:fontFamily="@font/b_titr" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/widget_day"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"
+            android:text="۲۳"
+            android:textColor="#FFFFFFFF"
+            android:textSize="39sp"
+            android:fontFamily="@font/b_titr" />
+
+        <TextView
+            android:id="@+id/widget_jalali_date"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"
+            android:text="آذر ۱۴۰۵"
+            android:textColor="#E7FFF7"
+            android:textSize="14sp"
+            android:fontFamily="@font/b_titr" />
+
+        <TextView
+            android:id="@+id/widget_weekday"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:includeFontPadding="false"
+            android:text="دوشنبه"
+            android:textColor="#C5E9DF"
+            android:textSize="11sp"
+            android:fontFamily="@font/b_titr" />
+
+        <TextView
+            android:id="@+id/widget_gregorian_date"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"
+            android:text="۱۴ Dec ۲۰۲۶"
+            android:textColor="#B7D8CF"
+            android:textSize="9sp"
+            android:fontFamily="@font/b_titr" />
+
+        <TextView
+            android:id="@+id/widget_event"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:textColor="#FFFFD98A"
+            android:textSize="9sp"
+            android:fontFamily="@font/b_titr" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="104dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="8dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/widget_clock_panel"
+        android:paddingStart="5dp"
+        android:paddingEnd="5dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ساعت"
+            android:textColor="#D4F5EA"
+            android:textSize="11sp"
+            android:fontFamily="@font/b_titr" />
+
+        <TextView
+            android:id="@+id/widget_time"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="۱۰:۴۰"
+            android:textColor="#FFFFE6A6"
+            android:textSize="24sp"
+            android:fontFamily="@font/b_titr" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:text="امروز"
+            android:textColor="#C5E9DF"
+            android:textSize="10sp"
+            android:fontFamily="@font/b_titr" />
+    </LinearLayout>
+</LinearLayout>
