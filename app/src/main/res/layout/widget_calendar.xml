@@ -39,7 +39,7 @@
                 android:layout_marginEnd="6dp"
                 android:text="تقویم شمسی"
                 android:textColor="#D8FFF5"
-                android:textSize="11sp"
+                android:textSize="14sp"
                 android:fontFamily="@font/b_titr" />
         </LinearLayout>
 
@@ -50,7 +50,7 @@
             android:includeFontPadding="false"
             android:text="۲۳"
             android:textColor="#FFFFFFFF"
-            android:textSize="39sp"
+            android:textSize="51sp"
             android:fontFamily="@font/b_titr" />
 
         <TextView
@@ -60,7 +60,7 @@
             android:includeFontPadding="false"
             android:text="آذر ۱۴۰۵"
             android:textColor="#E7FFF7"
-            android:textSize="14sp"
+            android:textSize="18sp"
             android:fontFamily="@font/b_titr" />
 
         <TextView
@@ -71,7 +71,7 @@
             android:includeFontPadding="false"
             android:text="دوشنبه"
             android:textColor="#C5E9DF"
-            android:textSize="11sp"
+            android:textSize="14sp"
             android:fontFamily="@font/b_titr" />
 
         <TextView
@@ -81,7 +81,7 @@
             android:includeFontPadding="false"
             android:text="۱۴ Dec ۲۰۲۶"
             android:textColor="#B7D8CF"
-            android:textSize="9sp"
+            android:textSize="12sp"
             android:fontFamily="@font/b_titr" />
 
         <TextView
@@ -92,7 +92,7 @@
             android:maxLines="2"
             android:ellipsize="end"
             android:textColor="#FFFFD98A"
-            android:textSize="9sp"
+            android:textSize="12sp"
             android:fontFamily="@font/b_titr" />
     </LinearLayout>
 
@@ -113,7 +113,7 @@
             android:layout_height="wrap_content"
             android:text="ساعت"
             android:textColor="#D4F5EA"
-            android:textSize="11sp"
+            android:textSize="14sp"
             android:fontFamily="@font/b_titr" />
 
         <TextView
@@ -124,7 +124,7 @@
             android:includeFontPadding="false"
             android:text="۱۰:۴۰"
             android:textColor="#FFFFE6A6"
-            android:textSize="24sp"
+            android:textSize="31sp"
             android:fontFamily="@font/b_titr" />
 
         <TextView
@@ -133,7 +133,7 @@
             android:layout_marginTop="3dp"
             android:text="امروز"
             android:textColor="#C5E9DF"
-            android:textSize="10sp"
+            android:textSize="13sp"
             android:fontFamily="@font/b_titr" />
     </LinearLayout>
 </LinearLayout>
