@@ -215,7 +215,6 @@ private fun CalendarScreen() {
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                         color = Color(0xFFD1EEE5),
                         fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold,
                         fontWeight = FontWeight.SemiBold
                     )
                 }
