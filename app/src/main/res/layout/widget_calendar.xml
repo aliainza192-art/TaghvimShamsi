@@ -44,6 +44,7 @@
             android:textColor="#FFFFFFFF"
             android:textSize="46sp"
             android:fontFamily="sans-serif"
+            android:textStyle="bold"
             android:textDirection="locale"
             android:textLocale="fa-IR" />
 
@@ -56,6 +57,7 @@
             android:textColor="#FFFFFFFF"
             android:textSize="18sp"
             android:fontFamily="sans-serif"
+            android:textStyle="bold"
             android:textDirection="locale"
             android:textLocale="fa-IR" />
 
@@ -69,6 +71,7 @@
             android:textColor="#FFFFFFFF"
             android:textSize="14sp"
             android:fontFamily="sans-serif"
+            android:textStyle="bold"
             android:textDirection="locale"
             android:textLocale="fa-IR" />
 
@@ -81,6 +84,7 @@
             android:textColor="#FFE8F5F1"
             android:textSize="12sp"
             android:fontFamily="sans-serif"
+            android:textStyle="bold"
             android:textDirection="locale"
             android:textLocale="fa-IR" />
 
@@ -94,6 +98,7 @@
             android:textColor="#FFFFD98A"
             android:textSize="12sp"
             android:fontFamily="sans-serif"
+            android:textStyle="bold"
             android:textDirection="locale"
             android:textLocale="fa-IR" />
     </LinearLayout>
@@ -117,6 +122,7 @@
             android:textColor="#FFFFFFFF"
             android:textSize="14sp"
             android:fontFamily="sans-serif"
+            android:textStyle="bold"
             android:textDirection="locale"
             android:textLocale="fa-IR" />
 
@@ -130,6 +136,7 @@
             android:textColor="#FFFFE6A6"
             android:textSize="31sp"
             android:fontFamily="sans-serif"
+            android:textStyle="bold"
             android:textDirection="locale"
             android:textLocale="fa-IR" />
 
@@ -141,6 +148,7 @@
             android:textColor="#FFFFFFFF"
             android:textSize="13sp"
             android:fontFamily="sans-serif"
+            android:textStyle="bold"
             android:textDirection="locale"
             android:textLocale="fa-IR" />
     </LinearLayout>
