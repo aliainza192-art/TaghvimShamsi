@@ -1,7 +1,5 @@
 package ir.example.taghvimshamsi
 
-import android.app.AlarmManager
-import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import androidx.compose.ui.graphics.Color as GlanceColor
@@ -37,7 +35,7 @@ import java.util.Locale
 
 class CalendarWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        scheduleMinuteRefresh(context)
+        CalendarDateChangeReceiver.scheduleNextMinute(context)
         val gregorian = LocalDate.now()
         val today = JalaliDate.fromGregorian(gregorian)
         val time = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm", Locale.US)).faDigits()
@@ -138,28 +136,6 @@ class CalendarWidget : GlanceAppWidget() {
         }
     }
 
-    private fun scheduleMinuteRefresh(context: Context) {
-        val intent = Intent(context, CalendarDateChangeReceiver::class.java)
-            .setAction(CalendarDateChangeReceiver.ACTION_WIDGET_TICK)
-        val existing = PendingIntent.getBroadcast(
-            context, 731, intent,
-            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
-        )
-        if (existing == null) {
-            val pending = PendingIntent.getBroadcast(
-                context, 731, intent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            )
-            val manager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-            val firstMinute = ((System.currentTimeMillis() / 60_000L) + 1L) * 60_000L
-            manager.setInexactRepeating(
-                AlarmManager.RTC,
-                firstMinute,
-                60_000L,
-                pending
-            )
-        }
-    }
 }
 
 class CalendarWidgetReceiver : GlanceAppWidgetReceiver() {
