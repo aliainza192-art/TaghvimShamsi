@@ -5,10 +5,6 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import androidx.glance.appwidget.GlanceAppWidgetManager
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 
 class CalendarDateChangeReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -21,17 +17,7 @@ class CalendarDateChangeReceiver : BroadcastReceiver() {
             scheduleNextMinute(context)
         }
 
-        val pending = goAsync()
-        CoroutineScope(Dispatchers.Main).launch {
-            try {
-                val manager = GlanceAppWidgetManager(context)
-                manager.getGlanceIds(CalendarWidget::class.java).forEach { glanceId ->
-                    CalendarWidget().update(context, glanceId)
-                }
-            } finally {
-                pending.finish()
-            }
-        }
+        CalendarWidgetRenderer.updateAll(context)
     }
 
     companion object {
@@ -41,7 +27,9 @@ class CalendarDateChangeReceiver : BroadcastReceiver() {
             val intent = Intent(context, CalendarDateChangeReceiver::class.java)
                 .setAction(ACTION_WIDGET_TICK)
             val pending = PendingIntent.getBroadcast(
-                context, 731, intent,
+                context,
+                731,
+                intent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             val manager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
