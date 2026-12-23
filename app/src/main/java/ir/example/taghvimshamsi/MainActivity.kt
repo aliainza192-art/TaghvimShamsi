@@ -26,6 +26,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
 import java.time.LocalDate
 
 private val Vazirmatn = FontFamily(
@@ -84,10 +85,10 @@ private fun CalendarScreen() {
             ) {
                 Column(horizontalAlignment = Alignment.End) {
                     Text(
-                        "تقویم شمسی",
+                        stringResource(R.string.app_name),
                         fontSize = 25.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Ink
+                        color = Color.White
                     )
                     Text(
                         "امروز را زندگی کن",
@@ -264,15 +265,23 @@ private fun CalendarScreen() {
                                     },
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(
-                                    day.faDigits(),
-                                    color = Color.White,
-                                    fontWeight = if (isSelected || isToday)
-                                        FontWeight.Bold
-                                    else
-                                        FontWeight.Normal,
-                                    fontSize = 16.sp
-                                )
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Text(
+                                        day.faDigits(),
+                                        color = if (isSelected && !isToday) Accent else Color.White,
+                                        fontWeight = if (isSelected || isToday || nationalEvents.containsKey("$month-$day"))
+                                            FontWeight.Bold
+                                        else
+                                            FontWeight.Normal,
+                                        fontSize = 16.sp
+                                    )
+                                    if (nationalEvents.containsKey("$month-$day")) {
+                                        Box(
+                                            Modifier.padding(top = 1.dp).size(4.dp)
+                                                .background(Color(0xFFFFD166), CircleShape)
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
