@@ -1,7 +1,7 @@
 package ir.example.taghvimshamsi
 
-import android.content.Intent
 import android.content.Context
+import android.content.Intent
 import androidx.compose.ui.graphics.Color as GlanceColor
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -19,59 +19,54 @@ import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
+import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import java.time.LocalDate
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 class CalendarWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val today = JalaliDate.fromGregorian(LocalDate.now())
-
+        val time = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm", Locale.US)).faDigits()
+        val event = nationalEvents["${today.month}-${today.day}"]
         provideContent {
             Column(
-                modifier = GlanceModifier
-                    .fillMaxSize()
+                modifier = GlanceModifier.fillMaxSize()
+                    .background(GlanceColor(0xD91B5148))
                     .clickable(actionStartActivity(Intent(context, MainActivity::class.java)))
-                    .padding(16.dp),
+                    .padding(15.dp),
                 verticalAlignment = Alignment.Vertical.CenterVertically,
                 horizontalAlignment = Alignment.Horizontal.End
             ) {
-                Text(
-                    text = "تقویم شمسی",
-                    style = TextStyle(
-                        color = ColorProvider(GlanceColor.White),
-                        fontSize = 12.sp
-                    )
-                )
-
-                Spacer(GlanceModifier.height(7.dp))
-
-                Text(
-                    text = today.day.faDigits(),
-                    style = TextStyle(
-                        color = ColorProvider(GlanceColor.White),
-                        fontSize = 34.sp
-                    )
-                )
-
-                Text(
-                    text = "${monthName(today.month)} ${today.year.faDigits()}",
-                    style = TextStyle(
-                        color = ColorProvider(GlanceColor(0xFFD8E9E2)),
-                        fontSize = 14.sp
-                    )
-                )
-
-                Spacer(GlanceModifier.height(6.dp))
-
-                Text(
-                    text = "برای باز کردن تقویم لمس کنید",
-                    style = TextStyle(
-                        color = ColorProvider(GlanceColor(0xFFB8D2C8)),
-                        fontSize = 10.sp
-                    )
-                )
+                Text("تقویم شمسی", style = TextStyle(
+                    color = ColorProvider(GlanceColor(0xFFD8FFF4)),
+                    fontSize = 13.sp, fontWeight = FontWeight.Bold
+                ))
+                Spacer(GlanceModifier.height(3.dp))
+                Text(today.day.faDigits(), style = TextStyle(
+                    color = ColorProvider(GlanceColor.White),
+                    fontSize = 38.sp, fontWeight = FontWeight.Bold
+                ))
+                Text("${monthName(today.month)} ${today.year.faDigits()}", style = TextStyle(
+                    color = ColorProvider(GlanceColor.White),
+                    fontSize = 16.sp, fontWeight = FontWeight.Bold
+                ))
+                Spacer(GlanceModifier.height(5.dp))
+                Text("◷  $time", style = TextStyle(
+                    color = ColorProvider(GlanceColor(0xFFFFE6A6)),
+                    fontSize = 16.sp, fontWeight = FontWeight.Bold
+                ))
+                if (event != null) {
+                    Spacer(GlanceModifier.height(3.dp))
+                    Text(event, style = TextStyle(
+                        color = ColorProvider(GlanceColor(0xFFE1FFF4)),
+                        fontSize = 11.sp, fontWeight = FontWeight.Bold
+                    ))
+                }
             }
         }
     }
