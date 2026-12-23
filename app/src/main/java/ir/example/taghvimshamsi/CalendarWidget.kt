@@ -10,7 +10,6 @@ import android.widget.RemoteViews
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
-import java.time.format.TextStyle as JavaTextStyle
 import java.util.Locale
 
 class CalendarWidgetReceiver : AppWidgetProvider() {
@@ -44,7 +43,15 @@ object CalendarWidgetRenderer {
         val time = LocalTime.now()
             .format(DateTimeFormatter.ofPattern("HH:mm", Locale.US))
             .faDigits()
-        val weekday = now.dayOfWeek.getDisplayName(JavaTextStyle.FULL, Locale("fa"))
+        val weekday = when (now.dayOfWeek) {
+            java.time.DayOfWeek.SATURDAY -> "شنبه"
+            java.time.DayOfWeek.SUNDAY -> "یکشنبه"
+            java.time.DayOfWeek.MONDAY -> "دوشنبه"
+            java.time.DayOfWeek.TUESDAY -> "سه‌شنبه"
+            java.time.DayOfWeek.WEDNESDAY -> "چهارشنبه"
+            java.time.DayOfWeek.THURSDAY -> "پنجشنبه"
+            java.time.DayOfWeek.FRIDAY -> "جمعه"
+        }
         val gregorianDate = "${now.dayOfMonth.faDigits()} ${now.month.getDisplayName(JavaTextStyle.SHORT, Locale("en"))} ${now.year.faDigits()}"
         val nationalEvent = nationalEvents["${today.month}-${today.day}"].orEmpty()
         val personalEvent = EventStorage.load(context).firstOrNull {
