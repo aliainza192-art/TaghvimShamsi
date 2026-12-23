@@ -36,13 +36,13 @@ class CalendarWidget : GlanceAppWidget() {
         provideContent {
             Column(
                 modifier = GlanceModifier.fillMaxSize()
-                    .background(GlanceColor(0xD91B5148))
+                    .background(GlanceColor(0x663B806D))
                     .clickable(actionStartActivity(Intent(context, MainActivity::class.java)))
                     .padding(15.dp),
                 verticalAlignment = Alignment.Vertical.CenterVertically,
                 horizontalAlignment = Alignment.Horizontal.End
             ) {
-                Text("تقویم شمسی", style = TextStyle(
+                Text(context.getString(R.string.app_name), style = TextStyle(
                     color = ColorProvider(GlanceColor(0xFFD8FFF4)),
                     fontSize = 13.sp, fontWeight = FontWeight.Bold
                 ))
@@ -58,7 +58,7 @@ class CalendarWidget : GlanceAppWidget() {
                 Spacer(GlanceModifier.height(5.dp))
                 Text("◷  $time", style = TextStyle(
                     color = ColorProvider(GlanceColor(0xFFFFE6A6)),
-                    fontSize = 16.sp, fontWeight = FontWeight.Bold
+                    fontSize = 18.sp, fontWeight = FontWeight.Bold
                 ))
                 if (event != null) {
                     Spacer(GlanceModifier.height(3.dp))
