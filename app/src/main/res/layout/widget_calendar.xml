@@ -10,7 +10,7 @@
     android:paddingEnd="14dp"
     android:paddingTop="9dp"
     android:paddingBottom="9dp"
-    android:background="@drawable/widget_background">
+    android:background="@android:color/transparent">
 
     <LinearLayout
         android:layout_width="0dp"
@@ -117,7 +117,7 @@
         android:layout_marginStart="8dp"
         android:orientation="vertical"
         android:gravity="center"
-        android:background="@drawable/widget_clock_panel"
+        android:background="@android:color/transparent"
         android:paddingStart="5dp"
         android:paddingEnd="5dp"
         android:paddingTop="8dp"
