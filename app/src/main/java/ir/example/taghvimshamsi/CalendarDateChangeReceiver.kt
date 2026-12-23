@@ -22,4 +22,8 @@ class CalendarDateChangeReceiver : BroadcastReceiver() {
             }
         }
     }
+
+    companion object {
+        const val ACTION_WIDGET_TICK = "ir.example.taghvimshamsi.ACTION_WIDGET_TICK"
+    }
 }
