@@ -272,7 +272,7 @@ private fun CalendarScreen() {
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     Text(
                                         day.faDigits(),
-                                        color = if (isSelected && !isToday) Accent else Color.White,
+                                        color = when { officialHolidays.contains("$month-$day") -> Color(0xFFFF7777); isSelected && !isToday -> Accent; else -> Color.White },
                                         fontWeight = if (isSelected || isToday || nationalEvents.containsKey("$month-$day"))
                                             FontWeight.Bold
                                         else
@@ -282,7 +282,7 @@ private fun CalendarScreen() {
                                     if (nationalEvents.containsKey("$month-$day")) {
                                         Box(
                                             Modifier.padding(top = 1.dp).size(4.dp)
-                                                .background(Color(0xFFFFD166), CircleShape)
+                                                .background(if (officialHolidays.contains("$month-$day")) Color(0xFFFF7777) else Color(0xFFFFD166), CircleShape)
                                         )
                                     }
                                 }
@@ -324,7 +324,7 @@ private fun CalendarScreen() {
 
             Spacer(Modifier.height(10.dp))
 
-            val event = nationalEvents["$month-$selectedDay"]
+            val event = nationalEvents["$month-$selectedDay"]?.joinToString(" • ")
             Card(
                 shape = RoundedCornerShape(18.dp),
                 colors = CardDefaults.cardColors(containerColor = Color(0x553FFFFFFF)),
