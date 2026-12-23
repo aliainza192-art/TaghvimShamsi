@@ -3,7 +3,7 @@
         android:allowBackup="true"
         android:icon="@drawable/ic_calendar_glass"
         android:roundIcon="@drawable/ic_calendar_glass"
-        android:label="تقویم شمسی"
+        android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity android:name=".MainActivity" android:exported="true">
