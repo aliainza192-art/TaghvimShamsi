@@ -20,11 +20,11 @@ import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
-import androidx.glance.layout.defaultWeight
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
+import androidx.glance.layout.width
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
@@ -53,7 +53,7 @@ class CalendarWidget : GlanceAppWidget() {
                 verticalAlignment = Alignment.Vertical.CenterVertically
             ) {
                 Column(
-                    modifier = GlanceModifier.defaultWeight(),
+                    modifier = GlanceModifier.width(142.dp),
                     verticalAlignment = Alignment.Vertical.CenterVertically,
                     horizontalAlignment = Alignment.Horizontal.Start
                 ) {
@@ -102,7 +102,7 @@ class CalendarWidget : GlanceAppWidget() {
                     }
                 }
                 Column(
-                    modifier = GlanceModifier.defaultWeight()
+                    modifier = GlanceModifier.width(104.dp)
                         .background(GlanceColor(0x443FFFFFFF))
                         .padding(vertical = 14.dp, horizontal = 8.dp),
                     verticalAlignment = Alignment.Vertical.CenterVertically,
