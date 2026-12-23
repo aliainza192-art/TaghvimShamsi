@@ -3,6 +3,7 @@ package ir.example.taghvimshamsi
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import androidx.glance.appwidget.GlanceAppWidgetManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -12,7 +13,10 @@ class CalendarDateChangeReceiver : BroadcastReceiver() {
         val pending = goAsync()
         CoroutineScope(Dispatchers.Main).launch {
             try {
-                CalendarWidget().updateAll(context)
+                val manager = GlanceAppWidgetManager(context)
+                manager.getGlanceIds(CalendarWidget::class.java).forEach { glanceId ->
+                    CalendarWidget().update(context, glanceId)
+                }
             } finally {
                 pending.finish()
             }
