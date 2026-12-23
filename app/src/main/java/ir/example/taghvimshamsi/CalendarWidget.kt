@@ -52,7 +52,7 @@ object CalendarWidgetRenderer {
             java.time.DayOfWeek.THURSDAY -> "پنجشنبه"
             java.time.DayOfWeek.FRIDAY -> "جمعه"
         }
-        val gregorianDate = "${now.dayOfMonth.faDigits()} ${now.month.getDisplayName(JavaTextStyle.SHORT, Locale("en"))} ${now.year.faDigits()}"
+        val gregorianDate = "${now.dayOfMonth.faDigits()} ${now.format(DateTimeFormatter.ofPattern("MMM", Locale.ENGLISH))} ${now.year.faDigits()}"
         val nationalEvent = nationalEvents["${today.month}-${today.day}"].orEmpty()
         val personalEvent = EventStorage.load(context).firstOrNull {
             it.year == today.year && it.month == today.month && it.day == today.day
