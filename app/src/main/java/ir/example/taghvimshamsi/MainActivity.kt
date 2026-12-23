@@ -25,7 +25,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.sp\nimport androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.res.stringResource
 import java.time.LocalDate
 
@@ -335,6 +335,173 @@ private fun CalendarScreen() {
                     Text(event ?: "برای این روز مناسبت ملی ثبت نشده است", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                 }
             }
+
+            Spacer(Modifier.height(12.dp))
+            PersonalEventsSection(year = year, month = month, day = selectedDay)
         }
+    }
+}
+
+@Composable
+private fun PersonalEventsSection(year: Int, month: Int, day: Int) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var events by remember { mutableStateOf(EventStorage.load(context)) }
+    var showDialog by remember { mutableStateOf(false) }
+    var editing by remember { mutableStateOf<PersonalEvent?>(null) }
+    var title by remember { mutableStateOf("") }
+    var description by remember { mutableStateOf("") }
+    var eventYear by remember { mutableStateOf(year.toString()) }
+    var eventMonth by remember { mutableStateOf(month.toString()) }
+    var eventDay by remember { mutableStateOf(day.toString()) }
+    var error by remember { mutableStateOf("") }
+
+    val dayEvents = events.filter {
+        it.year == year && it.month == month && it.day == day
+    }
+
+    fun openEditor(event: PersonalEvent?) {
+        editing = event
+        title = event?.title.orEmpty()
+        description = event?.description.orEmpty()
+        eventYear = (event?.year ?: year).toString()
+        eventMonth = (event?.month ?: month).toString()
+        eventDay = (event?.day ?: day).toString()
+        error = ""
+        showDialog = true
+    }
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0x553FFFFFFF))
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            horizontalAlignment = Alignment.End
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                TextButton(onClick = { openEditor(null) }) {
+                    Text("＋ افزودن رویداد", color = Color(0xFFB8F5DF))
+                }
+                Text("رویدادهای شخصی", color = Color.White, fontWeight = FontWeight.Bold)
+            }
+            if (dayEvents.isEmpty()) {
+                Text(
+                    "برای این روز رویداد شخصی ثبت نشده",
+                    color = Color(0xFFD1EEE5),
+                    fontSize = 13.sp
+                )
+            } else {
+                dayEvents.forEach { event ->
+                    HorizontalDivider(color = Color(0x558EDED0))
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 7.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Row {
+                            TextButton(onClick = {
+                                events = events.filterNot { it.id == event.id }
+                                EventStorage.save(context, events)
+                            }) { Text("حذف", color = Color(0xFFFFB4AB)) }
+                            TextButton(onClick = { openEditor(event) }) {
+                                Text("ویرایش", color = Color(0xFFB8F5DF))
+                            }
+                        }
+                        Column(horizontalAlignment = Alignment.End) {
+                            Text(event.title, color = Color.White, fontWeight = FontWeight.Bold)
+                            if (event.description.isNotBlank()) {
+                                Text(event.description, color = Color(0xFFD1EEE5), fontSize = 12.sp)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (showDialog) {
+        AlertDialog(
+            onDismissRequest = { showDialog = false },
+            title = {
+                Text(
+                    if (editing == null) "ثبت رویداد جدید" else "ویرایش رویداد",
+                    fontFamily = Vazirmatn
+                )
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = title,
+                        onValueChange = { title = it },
+                        label = { Text("عنوان رویداد") },
+                        singleLine = true
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        OutlinedTextField(
+                            value = eventDay,
+                            onValueChange = { eventDay = it.filter(Char::isDigit).take(2) },
+                            label = { Text("روز") },
+                            modifier = Modifier.weight(1f),
+                            singleLine = true
+                        )
+                        OutlinedTextField(
+                            value = eventMonth,
+                            onValueChange = { eventMonth = it.filter(Char::isDigit).take(2) },
+                            label = { Text("ماه") },
+                            modifier = Modifier.weight(1f),
+                            singleLine = true
+                        )
+                        OutlinedTextField(
+                            value = eventYear,
+                            onValueChange = { eventYear = it.filter(Char::isDigit).take(4) },
+                            label = { Text("سال") },
+                            modifier = Modifier.weight(1.4f),
+                            singleLine = true
+                        )
+                    }
+                    OutlinedTextField(
+                        value = description,
+                        onValueChange = { description = it },
+                        label = { Text("توضیحات (اختیاری)") },
+                        minLines = 2
+                    )
+                    if (error.isNotBlank()) {
+                        Text(error, color = MaterialTheme.colorScheme.error, fontSize = 12.sp)
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val y = eventYear.toIntOrNull()
+                    val m = eventMonth.toIntOrNull()
+                    val d = eventDay.toIntOrNull()
+                    if (title.isBlank()) {
+                        error = "عنوان رویداد را وارد کن"
+                    } else if (y == null || m == null || d == null ||
+                        m !in 1..12 || d < 1 ||
+                        runCatching { d > JalaliDate.monthLength(y, m) }.getOrDefault(true)
+                    ) {
+                        error = "تاریخ شمسی معتبر وارد کن"
+                    } else {
+                        val saved = EventStorage.create(y, m, d, title, description)
+                        events = if (editing == null) {
+                            events + saved
+                        } else {
+                            events.map { if (it.id == editing!!.id) saved.copy(id = editing!!.id) else it }
+                        }
+                        EventStorage.save(context, events)
+                        showDialog = false
+                    }
+                }) { Text("ذخیره") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDialog = false }) { Text("انصراف") }
+            }
+        )
     }
 }
