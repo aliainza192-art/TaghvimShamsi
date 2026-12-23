@@ -46,7 +46,11 @@ object CalendarWidgetRenderer {
             .faDigits()
         val weekday = now.dayOfWeek.getDisplayName(JavaTextStyle.FULL, Locale("fa"))
         val gregorianDate = "${now.dayOfMonth.faDigits()} ${now.month.getDisplayName(JavaTextStyle.SHORT, Locale("en"))} ${now.year.faDigits()}"
-        val event = nationalEvents["${today.month}-${today.day}"] ?: ""
+        val nationalEvent = nationalEvents["${today.month}-${today.day}"].orEmpty()
+        val personalEvent = EventStorage.load(context).firstOrNull {
+            it.year == today.year && it.month == today.month && it.day == today.day
+        }?.title.orEmpty()
+        val event = listOf(nationalEvent, personalEvent).filter { it.isNotBlank() }.distinct().joinToString(" • ")
 
         val views = RemoteViews(context.packageName, R.layout.widget_calendar).apply {
             setTextViewText(R.id.widget_day, today.day.faDigits())
