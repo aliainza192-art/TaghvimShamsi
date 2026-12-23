@@ -1,143 +1,70 @@
 package ir.example.taghvimshamsi
 
+import android.app.PendingIntent
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import androidx.compose.ui.graphics.Color as GlanceColor
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.glance.GlanceId
-import androidx.glance.GlanceModifier
-import androidx.glance.action.clickable
-import androidx.glance.appwidget.GlanceAppWidget
-import androidx.glance.appwidget.GlanceAppWidgetReceiver
-import androidx.glance.appwidget.action.actionStartActivity
-import androidx.glance.appwidget.provideContent
-import androidx.glance.background
-import androidx.glance.ImageProvider
-import androidx.glance.layout.Alignment
-import androidx.glance.layout.Column
-import androidx.glance.layout.Row
-import androidx.glance.layout.Spacer
-import androidx.glance.layout.fillMaxSize
-import androidx.glance.layout.fillMaxWidth
-import androidx.glance.layout.height
-import androidx.glance.layout.padding
-import androidx.glance.layout.width
-import androidx.glance.text.FontWeight
-import androidx.glance.text.Text
-import androidx.glance.text.TextStyle
-import androidx.glance.unit.ColorProvider
+import android.widget.RemoteViews
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle as JavaTextStyle
 import java.util.Locale
 
-class CalendarWidget : GlanceAppWidget() {
-    override suspend fun provideGlance(context: Context, id: GlanceId) {
+class CalendarWidgetReceiver : AppWidgetProvider() {
+    override fun onUpdate(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetIds: IntArray
+    ) {
+        CalendarWidgetRenderer.update(context, appWidgetIds)
         CalendarDateChangeReceiver.scheduleNextMinute(context)
-        val gregorian = LocalDate.now()
-        val today = JalaliDate.fromGregorian(gregorian)
-        val time = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm", Locale.US)).faDigits()
-        val weekday = gregorian.dayOfWeek.getDisplayName(JavaTextStyle.FULL, Locale("fa"))
-        val gregorianDate = "${gregorian.dayOfMonth.faDigits()} ${gregorian.month.getDisplayName(JavaTextStyle.SHORT, Locale("en"))} ${gregorian.year.faDigits()}"
-        val event = nationalEvents["${today.month}-${today.day}"]
-        provideContent {
-            Row(
-                modifier = GlanceModifier.fillMaxSize()
-                    .background(ImageProvider(R.drawable.widget_background))
-                    .clickable(actionStartActivity(Intent(context, MainActivity::class.java)))
-                    .padding(horizontal = 16.dp, vertical = 13.dp),
-                verticalAlignment = Alignment.Vertical.CenterVertically
-            ) {
-                Column(
-                    modifier = GlanceModifier.width(142.dp),
-                    verticalAlignment = Alignment.Vertical.CenterVertically,
-                    horizontalAlignment = Alignment.Horizontal.Start
-                ) {
-                    Text(
-                        today.day.faDigits(),
-                        style = TextStyle(
-                            color = ColorProvider(GlanceColor.White),
-                            fontSize = 48.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    )
-                    Text(
-                        "${monthName(today.month)} ${today.year.faDigits()}",
-                        style = TextStyle(
-                            color = ColorProvider(GlanceColor(0xFFE7FFF7)),
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    )
-                    Spacer(GlanceModifier.height(5.dp))
-                    Text(
-                        weekday,
-                        style = TextStyle(
-                            color = ColorProvider(GlanceColor(0xFFC5E9DF)),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium
-                        )
-                    )
-                    Text(
-                        gregorianDate,
-                        style = TextStyle(
-                            color = ColorProvider(GlanceColor(0xFFB7D8CF)),
-                            fontSize = 10.sp
-                        )
-                    )
-                    if (event != null) {
-                        Spacer(GlanceModifier.height(5.dp))
-                        Text(
-                            "• $event",
-                            style = TextStyle(
-                                color = ColorProvider(GlanceColor(0xFFFFD98A)),
-                                fontSize = 10.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        )
-                    }
-                }
-                Column(
-                    modifier = GlanceModifier.width(104.dp)
-                        .background(GlanceColor(0x443FFFFFFF))
-                        .padding(vertical = 14.dp, horizontal = 8.dp),
-                    verticalAlignment = Alignment.Vertical.CenterVertically,
-                    horizontalAlignment = Alignment.Horizontal.CenterHorizontally
-                ) {
-                    Text(
-                        "ساعت",
-                        style = TextStyle(
-                            color = ColorProvider(GlanceColor(0xFFD4F5EA)),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium
-                        )
-                    )
-                    Spacer(GlanceModifier.height(5.dp))
-                    Text(
-                        time,
-                        style = TextStyle(
-                            color = ColorProvider(GlanceColor(0xFFFFE6A6)),
-                            fontSize = 25.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    )
-                    Spacer(GlanceModifier.height(5.dp))
-                    Text(
-                        "امروز",
-                        style = TextStyle(
-                            color = ColorProvider(GlanceColor(0xFFC5E9DF)),
-                            fontSize = 11.sp
-                        )
-                    )
-                }
-            }
-        }
     }
 
+    override fun onEnabled(context: Context) {
+        super.onEnabled(context)
+        CalendarDateChangeReceiver.scheduleNextMinute(context)
+    }
 }
 
-class CalendarWidgetReceiver : GlanceAppWidgetReceiver() {
-    override val glanceAppWidget: GlanceAppWidget = CalendarWidget()
+object CalendarWidgetRenderer {
+    fun updateAll(context: Context) {
+        val manager = AppWidgetManager.getInstance(context)
+        val component = ComponentName(context, CalendarWidgetReceiver::class.java)
+        update(context, manager.getAppWidgetIds(component))
+    }
+
+    fun update(context: Context, appWidgetIds: IntArray) {
+        if (appWidgetIds.isEmpty()) return
+
+        val now = LocalDate.now()
+        val today = JalaliDate.fromGregorian(now)
+        val time = LocalTime.now()
+            .format(DateTimeFormatter.ofPattern("HH:mm", Locale.US))
+            .faDigits()
+        val weekday = now.dayOfWeek.getDisplayName(JavaTextStyle.FULL, Locale("fa"))
+        val gregorianDate = "${now.dayOfMonth.faDigits()} ${now.month.getDisplayName(JavaTextStyle.SHORT, Locale("en"))} ${now.year.faDigits()}"
+        val event = nationalEvents["${today.month}-${today.day}"] ?: ""
+
+        val views = RemoteViews(context.packageName, R.layout.widget_calendar).apply {
+            setTextViewText(R.id.widget_day, today.day.faDigits())
+            setTextViewText(R.id.widget_jalali_date, "${monthName(today.month)} ${today.year.faDigits()}")
+            setTextViewText(R.id.widget_weekday, weekday)
+            setTextViewText(R.id.widget_gregorian_date, gregorianDate)
+            setTextViewText(R.id.widget_event, if (event.isNotEmpty()) "• $event" else "")
+            setTextViewText(R.id.widget_time, time)
+
+            val openApp = PendingIntent.getActivity(
+                context,
+                732,
+                Intent(context, MainActivity::class.java),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            setOnClickPendingIntent(R.id.widget_root, openApp)
+        }
+
+        AppWidgetManager.getInstance(context).updateAppWidget(appWidgetIds, views)
+    }
 }
