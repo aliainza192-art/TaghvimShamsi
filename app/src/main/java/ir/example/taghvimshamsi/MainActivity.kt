@@ -4,6 +4,11 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.graphics.Brush
+import kotlinx.coroutines.delay
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -31,7 +36,7 @@ private val Vazirmatn = FontFamily(
 private val Ink = Color(0xFF202638)
 private val Accent = Color(0xFF3D806D)
 private val Muted = Color(0xFF7D8796)
-private val Page = Color(0xFFF5F7F6)
+private val Page = Color(0xFF082F2B)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -50,7 +55,10 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun CalendarScreen() {
-    val today = remember { JalaliDate.fromGregorian(LocalDate.now()) }
+    var now by remember { mutableStateOf(LocalDateTime.now()) }
+    LaunchedEffect(Unit) { while (true) { delay(1_000); now = LocalDateTime.now() } }
+    val today = JalaliDate.fromGregorian(now.toLocalDate())
+    val clockText = now.format(DateTimeFormatter.ofPattern("HH:mm")).faDigits()
 
     var year by remember { mutableIntStateOf(today.year) }
     var month by remember { mutableIntStateOf(today.month) }
@@ -65,7 +73,7 @@ private fun CalendarScreen() {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Page)
+                .background(Brush.linearGradient(listOf(Color(0xFF073B35), Color(0xFF126B5D), Color(0xFF092C36))))
                 .padding(horizontal = 20.dp, vertical = 18.dp),
             horizontalAlignment = Alignment.End
         ) {
@@ -104,10 +112,10 @@ private fun CalendarScreen() {
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color.White
+                    containerColor = Color(0x553FFFFFFF)
                 ),
                 elevation = CardDefaults.cardElevation(
-                    defaultElevation = 2.dp
+                    defaultElevation = 0.dp
                 )
             ) {
                 Column(
@@ -116,23 +124,22 @@ private fun CalendarScreen() {
                         .padding(18.dp),
                     horizontalAlignment = Alignment.End
                 ) {
-                    Text("تاریخ امروز", color = Muted, fontSize = 13.sp)
+                    Text("تاریخ امروز", color = Color(0xFFD1EEE5), fontSize = 14.sp, fontWeight = FontWeight.Bold)
 
                     Spacer(Modifier.height(5.dp))
 
                     Text(
                         today.formatted(),
-                        color = Ink,
-                        fontSize = 22.sp,
+                        color = Color.White,
+                        fontSize = 25.sp,
                         fontWeight = FontWeight.Bold
                     )
 
                     Text(
-                        "معادل میلادی: ${LocalDate.now().dayOfMonth.faDigits()} / " +
-                            "${LocalDate.now().monthValue.faDigits()} / " +
-                            "${LocalDate.now().year.faDigits()}",
-                        color = Muted,
-                        fontSize = 12.sp
+                        "معادل میلادی: ${now.dayOfMonth.faDigits()} / ${now.monthValue.faDigits()} / ${now.year.faDigits()}     ساعت $clockText",
+                        color = Color(0xFFD1EEE5),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
             }
@@ -183,9 +190,9 @@ private fun CalendarScreen() {
                 Column(horizontalAlignment = Alignment.End) {
                     Text(
                         monthName(month),
-                        fontSize = 21.sp,
+                        fontSize = 23.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Ink
+                        color = Color.White
                     )
                     Text(
                         year.faDigits(),
@@ -206,8 +213,9 @@ private fun CalendarScreen() {
                         it,
                         modifier = Modifier.weight(1f),
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                        color = Muted,
-                        fontSize = 13.sp,
+                        color = Color(0xFFD1EEE5),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
                         fontWeight = FontWeight.SemiBold
                     )
                 }
@@ -259,12 +267,12 @@ private fun CalendarScreen() {
                             ) {
                                 Text(
                                     day.faDigits(),
-                                    color = if (isToday) Color.White else Ink,
+                                    color = Color.White,
                                     fontWeight = if (isSelected || isToday)
                                         FontWeight.Bold
                                     else
                                         FontWeight.Normal,
-                                    fontSize = 14.sp
+                                    fontSize = 16.sp
                                 )
                             }
                         }
@@ -277,7 +285,7 @@ private fun CalendarScreen() {
             Card(
                 shape = RoundedCornerShape(18.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFFE8F1EE)
+                    containerColor = Color(0x553FFFFFFF)
                 ),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -296,7 +304,7 @@ private fun CalendarScreen() {
 
                     Text(
                         "${selectedDay.faDigits()} ${monthName(month)}",
-                        color = Accent,
+                        color = Color(0xFFB8F5DF),
                         fontWeight = FontWeight.Bold
                     )
                 }
@@ -304,11 +312,21 @@ private fun CalendarScreen() {
 
             Spacer(Modifier.height(10.dp))
 
-            Text(
-                "برای رفتن به امروز، روی تاریخ امروز در کارت بالا تمرکز کنید.",
-                color = Muted,
-                fontSize = 11.sp
-            )
+            val event = nationalEvents["$month-$selectedDay"]
+            Card(
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.cardColors(containerColor = Color(0x553FFFFFFF)),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    Modifier.fillMaxWidth().border(1.dp, Color(0x668EDED0), RoundedCornerShape(18.dp)).padding(14.dp),
+                    horizontalAlignment = Alignment.End
+                ) {
+                    Text("مناسبت این روز", color = Color(0xFFD1EEE5), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(4.dp))
+                    Text(event ?: "برای این روز مناسبت ملی ثبت نشده است", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                }
+            }
         }
     }
 }
