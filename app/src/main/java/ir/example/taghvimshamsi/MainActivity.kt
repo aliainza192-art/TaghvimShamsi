@@ -340,6 +340,49 @@ private fun CalendarScreen() {
                 }
             }
 
+            val monthEvents = nationalEvents.entries
+                .filter { it.key.substringBefore("-").toIntOrNull() == month }
+                .sortedBy { it.key.substringAfter("-").toIntOrNull() ?: 0 }
+
+            Spacer(Modifier.height(12.dp))
+            Card(
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.cardColors(containerColor = Color(0x553FFFFFFF)),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    Modifier.fillMaxWidth().padding(14.dp),
+                    horizontalAlignment = Alignment.End
+                ) {
+                    Text("مناسبت‌های این ماه", color = Color.White, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(8.dp))
+                    monthEvents.forEach { (dateKey, titles) ->
+                        val eventDay = dateKey.substringAfter("-").toIntOrNull() ?: 0
+                        Row(
+                            Modifier.fillMaxWidth().padding(vertical = 5.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.Top
+                        ) {
+                            Text(
+                                if (officialHolidays.contains(dateKey)) "تعطیل رسمی" else "",
+                                color = Color(0xFFFF9999),
+                                fontSize = 11.sp
+                            )
+                            Column(horizontalAlignment = Alignment.End, modifier = Modifier.weight(1f)) {
+                                Text("${eventDay.faDigits()} ${monthName(month)}", color = Color(0xFFB8F5DF), fontWeight = FontWeight.Bold)
+                                titles.forEach { title ->
+                                    Text("• $title", color = Color.White, fontSize = 13.sp)
+                                }
+                            }
+                        }
+                        HorizontalDivider(color = Color(0x338EDED0))
+                    }
+                    if (monthEvents.isEmpty()) {
+                        Text("برای این ماه مناسبتی ثبت نشده است", color = Color(0xFFD1EEE5), fontSize = 13.sp)
+                    }
+                }
+            }
+
             Spacer(Modifier.height(12.dp))
             PersonalEventsSection(year = year, month = month, day = selectedDay)
         }
